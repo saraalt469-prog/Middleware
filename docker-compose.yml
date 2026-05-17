@@ -1,0 +1,29 @@
+services:
+  php:
+    container_name: "BlackList"
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - ./www:/var/www/html
+    environment:
+      - APACHE_DOCUMENT_ROOT=/var/www/html/public
+    networks:
+      - app_net_p
+
+  pgsqlDevelop:
+    container_name: "blackList"  
+    image: postgres:15
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: blackList     
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+    networks:
+      - app_net_p
+
+networks:
+  app_net_p: {}
